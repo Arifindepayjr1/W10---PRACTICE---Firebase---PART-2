@@ -10,6 +10,19 @@ class SongRepositoryFirebase extends SongRepository {
   final Uri songsUri = Uri.parse(
     'https://fir-part2-6d2ae-default-rtdb.firebaseio.com/songs.json',
   );
+  List<Song>? _cachedSong;
+
+  Future<List<Song>> getSongs({bool forceFetch = false}) async {
+    if (!forceFetch && _cachedSong != null) {
+      return _cachedSong!;
+    }
+
+    final songs = await fetchSongs();
+
+    _cachedSong = songs;
+
+    return songs;
+  }
 
   @override
   Future<List<Song>> fetchSongs() async {

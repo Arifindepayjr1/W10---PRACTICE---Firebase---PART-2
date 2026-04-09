@@ -72,6 +72,30 @@ class LibraryViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> refreshSong() async {
+    await songRepository.getSongs(forceFetch: true);
+
+    List<Song> songs = await songRepository.getSongs();
+
+          // 2- Fethc artist
+    List<Artist> artists = await artistRepository.fetchArtists();
+
+    // 3- Create the mapping artistid-> artist
+    Map<String, Artist> mapArtist = {};
+    for (Artist artist in artists) {
+      mapArtist[artist.id] = artist;
+    }
+
+    List<LibraryItemData> data = songs
+        .map(
+          (song) =>
+              LibraryItemData(song: song, artist: mapArtist[song.artistId]!),
+        )
+        .toList();
+    this.data = AsyncValue.success(data);
+    notifyListeners();
+  }
+
   void likeSong(String id) async {
     Song? song = await songRepository.fetchSongById(id);
 

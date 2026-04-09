@@ -16,6 +16,17 @@ class ArtistsViewModel extends ChangeNotifier {
     fetchArtists();
   }
 
+  
+  Future<void> refreshArtist() async {
+    await artistRepository.getArtists(forceFetch: true);
+
+    List<Artist> artists = await artistRepository.getArtists();
+
+    artistsValue = AsyncValue.success(artists);
+
+    notifyListeners();
+  }
+
   void fetchArtists() async {
     // 1- Loading state
     artistsValue = AsyncValue.loading();

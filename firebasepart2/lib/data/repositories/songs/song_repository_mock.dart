@@ -4,7 +4,7 @@ import '../../../model/songs/song.dart';
 import 'song_repository.dart';
 
 class SongRepositoryMock implements SongRepository {
-  final List<Song> _songs = [  ];
+  final List<Song> _songs = [];
 
   @override
   Future<List<Song>> fetchSongs() async {
@@ -21,5 +21,10 @@ class SongRepositoryMock implements SongRepository {
         orElse: () => throw Exception("No song with id $id in the database"),
       );
     });
+  }
+
+  @override
+  Future<List<Song>> getSongs({bool forceFetch = false}) {
+    throw Exception();
   }
 }

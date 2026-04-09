@@ -20,4 +20,8 @@ class ArtistRepositoryMock implements ArtistRepository {
       );
     });
   }
+
+  Future<List<Artist>> getArtists({bool forceFetch = false}) {
+    throw Exception();
+  }
 }
